@@ -1,0 +1,78 @@
+# Laboratorio 3 SO - Concurrencia con contenedores
+# 1 base de datos + 1 contenedor que inicializa + 5 workers
+
+# Configuracion comun de todos los workers (para no repetirla 5 veces)
+x-worker: &worker
+  build: ./worker
+  image: lab3-worker
+  environment: &env
+    PGHOST: db
+    PGUSER: postgres
+    PGPASSWORD: postgres
+    PGDATABASE: laboratorio
+    USAR_LOCK: "1"          # ponga "0" para quitar el flock y ver la condicion de carrera
+  volumes:
+    - compartido:/compartido   # sistema de archivos compartido por todos
+  depends_on:
+    init:
+      condition: service_completed_successfully
+
+services:
+  db:
+    image: docker.io/library/postgres:16
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: laboratorio
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d laboratorio"]
+      interval: 2s
+      retries: 15
+
+  # Contenedor que crea las tablas e inserta los datos de prueba, y se apaga
+  init:
+    image: docker.io/library/postgres:16
+    environment:
+      PGHOST: db
+      PGUSER: postgres
+      PGPASSWORD: postgres
+      PGDATABASE: laboratorio
+    volumes:
+      - ./db/init.sql:/init.sql:ro
+      - compartido:/compartido
+    # ademas de crear las tablas, limpia los archivos compartidos de la corrida anterior
+    command: sh -c "rm -f /compartido/* && chmod 777 /compartido && psql -f /init.sql"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  worker1:
+    <<: *worker
+    environment:
+      <<: *env
+      WORKER_NAME: worker1
+  worker2:
+    <<: *worker
+    environment:
+      <<: *env
+      WORKER_NAME: worker2
+  worker3:
+    <<: *worker
+    environment:
+      <<: *env
+      WORKER_NAME: worker3
+  worker4:
+    <<: *worker
+    environment:
+      <<: *env
+      WORKER_NAME: worker4
+  worker5:
+    <<: *worker
+    environment:
+      <<: *env
+      WORKER_NAME: worker5
+
+volumes:
+  compartido:
