@@ -10,10 +10,11 @@ Sistema con 5 contenedores *worker* escritos en C++ que procesan al mismo tiempo
 docker-compose.yml      -> levanta db + init + worker1..worker5
 db/init.sql             -> crea las tablas input y result, inserta 100 tareas
 db/verificar.sql        -> consultas para comprobar que no hubo duplicados ni perdidas
-worker/worker.cpp       -> programa del worker (pthreads, mutex, semaforo, flock, libpq)
+worker/worker.cpp       -> programa del worker (hilos, mutex, semaforo, flock y patron Singleton)
 worker/Dockerfile       -> compila el worker con g++
 correr_pruebas.sh       -> corre todo y guarda la evidencia (docker o podman)
 evidencias/             -> salidas guardadas de las ejecuciones
+INFORME.md              -> informe tecnico
 ```
 
 ## Cómo ejecutarlo

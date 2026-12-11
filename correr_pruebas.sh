@@ -33,9 +33,11 @@ COMPOSE="$COMPOSE -f docker-compose.yml -f /tmp/lab3-override.yml"
 $COMPOSE up --build -d
 
 echo ">> Capturando estado de los contenedores mientras corren"
-for i in 1 2 3; do
-  sleep 2
+# la primera foto apenas arrancan (los workers terminan en pocos segundos)
+rm -f "$OUT/ps.txt"
+for i in 1 2 3 4; do
   { echo "=== $(date +%T) ==="; $CE ps -a --filter name=laboratorio3so; echo; } >> "$OUT/ps.txt"
+  sleep 1
 done
 
 echo ">> Esperando a que terminen los 5 workers"

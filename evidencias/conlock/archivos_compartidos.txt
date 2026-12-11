@@ -1,103 +1,103 @@
 --- contador.txt ---
 100
 --- resultados.log ---
-00:29:18.367 | worker2-h1 | input=3 | result_id=1 | contador_global=1
-00:29:18.384 | worker4-h1 | input=5 | result_id=2 | contador_global=2
-00:29:18.405 | worker1-h1 | input=9 | result_id=3 | contador_global=3
-00:29:18.438 | worker5-h1 | input=11 | result_id=4 | contador_global=4
-00:29:18.454 | worker3-h1 | input=15 | result_id=5 | contador_global=5
-00:29:18.606 | worker2-h0 | input=2 | result_id=6 | contador_global=6
-00:29:18.625 | worker4-h0 | input=4 | result_id=7 | contador_global=7
-00:29:18.647 | worker1-h0 | input=8 | result_id=8 | contador_global=8
-00:29:18.653 | worker2-h2 | input=1 | result_id=9 | contador_global=9
-00:29:18.674 | worker4-h2 | input=6 | result_id=10 | contador_global=10
-00:29:18.686 | worker5-h0 | input=12 | result_id=11 | contador_global=11
-00:29:18.690 | worker1-h2 | input=7 | result_id=12 | contador_global=12
-00:29:18.695 | worker3-h0 | input=14 | result_id=13 | contador_global=13
-00:29:18.728 | worker5-h2 | input=10 | result_id=14 | contador_global=14
-00:29:18.737 | worker2-h0 | input=21 | result_id=15 | contador_global=15
-00:29:18.739 | worker3-h2 | input=13 | result_id=16 | contador_global=16
-00:29:18.755 | worker4-h0 | input=22 | result_id=17 | contador_global=17
-00:29:18.760 | worker2-h1 | input=16 | result_id=18 | contador_global=18
-00:29:18.778 | worker1-h0 | input=23 | result_id=19 | contador_global=19
-00:29:18.780 | worker4-h1 | input=17 | result_id=20 | contador_global=20
-00:29:18.800 | worker1-h1 | input=18 | result_id=21 | contador_global=21
-00:29:18.816 | worker5-h0 | input=26 | result_id=22 | contador_global=22
-00:29:18.825 | worker3-h0 | input=28 | result_id=23 | contador_global=23
-00:29:18.832 | worker5-h1 | input=19 | result_id=24 | contador_global=24
-00:29:18.848 | worker3-h1 | input=20 | result_id=25 | contador_global=25
-00:29:18.876 | worker2-h2 | input=24 | result_id=26 | contador_global=26
-00:29:18.898 | worker4-h2 | input=25 | result_id=27 | contador_global=27
-00:29:18.914 | worker1-h2 | input=27 | result_id=28 | contador_global=28
-00:29:18.952 | worker5-h2 | input=29 | result_id=29 | contador_global=29
-00:29:18.963 | worker3-h2 | input=31 | result_id=30 | contador_global=30
-00:29:19.060 | worker2-h1 | input=33 | result_id=31 | contador_global=31
-00:29:19.079 | worker4-h1 | input=35 | result_id=32 | contador_global=32
-00:29:19.100 | worker1-h1 | input=36 | result_id=33 | contador_global=33
-00:29:19.120 | worker2-h0 | input=30 | result_id=34 | contador_global=34
-00:29:19.124 | worker2-h2 | input=41 | result_id=35 | contador_global=35
-00:29:19.129 | worker5-h1 | input=39 | result_id=36 | contador_global=36
-00:29:19.140 | worker4-h0 | input=32 | result_id=37 | contador_global=37
-00:29:19.148 | worker3-h1 | input=40 | result_id=39 | contador_global=38
-00:29:19.150 | worker4-h2 | input=42 | result_id=38 | contador_global=39
-00:29:19.162 | worker1-h0 | input=34 | result_id=40 | contador_global=40
-00:29:19.164 | worker1-h2 | input=43 | result_id=41 | contador_global=41
-00:29:19.200 | worker5-h2 | input=44 | result_id=42 | contador_global=42
-00:29:19.202 | worker5-h0 | input=37 | result_id=43 | contador_global=43
-00:29:19.208 | worker3-h0 | input=38 | result_id=44 | contador_global=44
-00:29:19.211 | worker3-h2 | input=45 | result_id=45 | contador_global=45
-00:29:19.328 | worker2-h2 | input=50 | result_id=46 | contador_global=46
-00:29:19.355 | worker4-h2 | input=54 | result_id=47 | contador_global=47
-00:29:19.369 | worker1-h2 | input=56 | result_id=48 | contador_global=48
-00:29:19.404 | worker5-h2 | input=57 | result_id=49 | contador_global=49
-00:29:19.409 | worker2-h0 | input=49 | result_id=50 | contador_global=50
-00:29:19.415 | worker3-h2 | input=60 | result_id=51 | contador_global=51
-00:29:19.432 | worker2-h1 | input=46 | result_id=53 | contador_global=52
-00:29:19.434 | worker4-h0 | input=52 | result_id=52 | contador_global=53
-00:29:19.451 | worker4-h1 | input=47 | result_id=54 | contador_global=54
-00:29:19.453 | worker1-h0 | input=55 | result_id=55 | contador_global=55
-00:29:19.473 | worker1-h1 | input=48 | result_id=56 | contador_global=56
-00:29:19.490 | worker5-h0 | input=58 | result_id=57 | contador_global=57
-00:29:19.496 | worker3-h0 | input=59 | result_id=58 | contador_global=58
-00:29:19.501 | worker5-h1 | input=51 | result_id=59 | contador_global=59
-00:29:19.521 | worker3-h1 | input=53 | result_id=60 | contador_global=60
-00:29:19.627 | worker2-h2 | input=61 | result_id=61 | contador_global=61
-00:29:19.652 | worker4-h2 | input=62 | result_id=62 | contador_global=62
-00:29:19.666 | worker1-h2 | input=63 | result_id=63 | contador_global=63
-00:29:19.670 | worker2-h1 | input=67 | result_id=64 | contador_global=64
-00:29:19.689 | worker4-h1 | input=69 | result_id=65 | contador_global=65
-00:29:19.701 | worker5-h2 | input=64 | result_id=66 | contador_global=66
-00:29:19.712 | worker1-h1 | input=71 | result_id=68 | contador_global=67
-00:29:19.714 | worker3-h2 | input=66 | result_id=67 | contador_global=68
-00:29:19.739 | worker5-h1 | input=74 | result_id=69 | contador_global=69
-00:29:19.760 | worker3-h1 | input=75 | result_id=70 | contador_global=70
-00:29:19.871 | worker2-h0 | input=65 | result_id=71 | contador_global=71
-00:29:19.897 | worker4-h0 | input=68 | result_id=72 | contador_global=72
-00:29:19.915 | worker1-h0 | input=70 | result_id=73 | contador_global=73
-00:29:19.918 | worker2-h2 | input=76 | result_id=74 | contador_global=74
-00:29:19.944 | worker4-h2 | input=77 | result_id=75 | contador_global=75
-00:29:19.953 | worker5-h0 | input=72 | result_id=76 | contador_global=76
-00:29:19.956 | worker1-h2 | input=78 | result_id=77 | contador_global=77
-00:29:19.959 | worker3-h0 | input=73 | result_id=78 | contador_global=78
-00:29:19.968 | worker2-h1 | input=79 | result_id=79 | contador_global=79
-00:29:19.988 | worker4-h1 | input=80 | result_id=80 | contador_global=80
-00:29:19.994 | worker5-h2 | input=81 | result_id=81 | contador_global=81
-00:29:20.004 | worker3-h2 | input=83 | result_id=82 | contador_global=82
-00:29:20.008 | worker1-h1 | input=82 | result_id=83 | contador_global=83
-00:29:20.036 | worker5-h1 | input=84 | result_id=84 | contador_global=84
-00:29:20.058 | worker3-h1 | input=85 | result_id=85 | contador_global=85
-00:29:20.175 | worker2-h0 | input=86 | result_id=86 | contador_global=86
-00:29:20.200 | worker4-h0 | input=87 | result_id=87 | contador_global=87
-00:29:20.220 | worker1-h0 | input=88 | result_id=88 | contador_global=88
-00:29:20.256 | worker5-h0 | input=91 | result_id=89 | contador_global=89
-00:29:20.260 | worker3-h0 | input=93 | result_id=90 | contador_global=90
-00:29:20.295 | worker2-h1 | input=94 | result_id=91 | contador_global=91
-00:29:20.315 | worker4-h1 | input=95 | result_id=92 | contador_global=92
-00:29:20.335 | worker1-h1 | input=98 | result_id=93 | contador_global=93
-00:29:20.364 | worker5-h1 | input=99 | result_id=94 | contador_global=94
-00:29:20.374 | worker2-h2 | input=89 | result_id=95 | contador_global=95
-00:29:20.385 | worker3-h1 | input=100 | result_id=96 | contador_global=96
-00:29:20.400 | worker4-h2 | input=90 | result_id=97 | contador_global=97
-00:29:20.413 | worker1-h2 | input=92 | result_id=98 | contador_global=98
-00:29:20.453 | worker5-h2 | input=96 | result_id=99 | contador_global=99
-00:29:20.463 | worker3-h2 | input=97 | result_id=100 | contador_global=100
+worker5-h2 | tarea 3 | contador=1
+worker5-h1 | tarea 2 | contador=2
+worker3-h1 | tarea 6 | contador=3
+worker3-h0 | tarea 5 | contador=4
+worker2-h1 | tarea 9 | contador=5
+worker2-h0 | tarea 7 | contador=6
+worker4-h0 | tarea 12 | contador=7
+worker5-h0 | tarea 1 | contador=8
+worker4-h2 | tarea 10 | contador=9
+worker1-h0 | tarea 17 | contador=10
+worker3-h2 | tarea 4 | contador=11
+worker5-h1 | tarea 14 | contador=12
+worker1-h1 | tarea 16 | contador=13
+worker2-h2 | tarea 8 | contador=14
+worker5-h2 | tarea 13 | contador=15
+worker3-h0 | tarea 19 | contador=16
+worker4-h1 | tarea 11 | contador=17
+worker3-h1 | tarea 18 | contador=18
+worker2-h0 | tarea 21 | contador=19
+worker1-h2 | tarea 15 | contador=20
+worker2-h1 | tarea 20 | contador=21
+worker4-h2 | tarea 24 | contador=22
+worker4-h0 | tarea 22 | contador=23
+worker5-h0 | tarea 23 | contador=24
+worker1-h1 | tarea 28 | contador=25
+worker1-h0 | tarea 25 | contador=26
+worker3-h2 | tarea 26 | contador=27
+worker5-h2 | tarea 30 | contador=28
+worker2-h2 | tarea 29 | contador=29
+worker3-h1 | tarea 33 | contador=30
+worker5-h1 | tarea 27 | contador=31
+worker4-h1 | tarea 32 | contador=32
+worker2-h1 | tarea 36 | contador=33
+worker3-h0 | tarea 31 | contador=34
+worker5-h2 | tarea 43 | contador=35
+worker5-h0 | tarea 39 | contador=36
+worker5-h1 | tarea 46 | contador=37
+worker4-h0 | tarea 38 | contador=38
+worker2-h0 | tarea 34 | contador=39
+worker1-h2 | tarea 35 | contador=40
+worker3-h1 | tarea 45 | contador=41
+worker3-h2 | tarea 42 | contador=42
+worker3-h0 | tarea 49 | contador=43
+worker1-h0 | tarea 41 | contador=44
+worker4-h2 | tarea 37 | contador=45
+worker2-h2 | tarea 44 | contador=46
+worker2-h1 | tarea 48 | contador=47
+worker2-h0 | tarea 54 | contador=48
+worker1-h1 | tarea 40 | contador=49
+worker4-h0 | tarea 53 | contador=50
+worker4-h1 | tarea 47 | contador=51
+worker5-h2 | tarea 50 | contador=52
+worker4-h2 | tarea 60 | contador=53
+worker1-h0 | tarea 59 | contador=54
+worker5-h1 | tarea 52 | contador=55
+worker3-h1 | tarea 56 | contador=56
+worker1-h2 | tarea 55 | contador=57
+worker5-h0 | tarea 51 | contador=58
+worker1-h1 | tarea 64 | contador=59
+worker3-h0 | tarea 58 | contador=60
+worker2-h2 | tarea 61 | contador=61
+worker3-h2 | tarea 57 | contador=62
+worker4-h0 | tarea 65 | contador=63
+worker2-h0 | tarea 63 | contador=64
+worker5-h2 | tarea 67 | contador=65
+worker2-h1 | tarea 62 | contador=66
+worker4-h2 | tarea 68 | contador=67
+worker1-h0 | tarea 69 | contador=68
+worker3-h1 | tarea 71 | contador=69
+worker4-h1 | tarea 66 | contador=70
+worker1-h1 | tarea 74 | contador=71
+worker2-h2 | tarea 76 | contador=72
+worker1-h2 | tarea 72 | contador=73
+worker4-h0 | tarea 78 | contador=74
+worker1-h0 | tarea 83 | contador=75
+worker5-h1 | tarea 70 | contador=76
+worker3-h0 | tarea 75 | contador=77
+worker5-h0 | tarea 73 | contador=78
+worker2-h0 | tarea 79 | contador=79
+worker3-h2 | tarea 77 | contador=80
+worker4-h2 | tarea 82 | contador=81
+worker5-h1 | tarea 91 | contador=82
+worker5-h2 | tarea 80 | contador=83
+worker2-h1 | tarea 81 | contador=84
+worker1-h1 | tarea 86 | contador=85
+worker3-h0 | tarea 92 | contador=86
+worker4-h1 | tarea 85 | contador=87
+worker3-h1 | tarea 84 | contador=88
+worker2-h0 | tarea 94 | contador=89
+worker2-h2 | tarea 87 | contador=90
+worker1-h2 | tarea 88 | contador=91
+worker4-h2 | tarea 96 | contador=92
+worker4-h0 | tarea 89 | contador=93
+worker5-h0 | tarea 93 | contador=94
+worker1-h1 | tarea 100 | contador=95
+worker1-h0 | tarea 90 | contador=96
+worker5-h1 | tarea 97 | contador=97
+worker3-h2 | tarea 95 | contador=98
+worker2-h1 | tarea 99 | contador=99
+worker5-h2 | tarea 98 | contador=100

@@ -1,30 +1,40 @@
-=== 19:29:20 ===
-CONTAINER ID   IMAGE         COMMAND                  CREATED         STATUS                     PORTS                                         NAMES
-27c9e04fd48c   lab3-worker   "./worker"               6 seconds ago   Up 2 seconds                                                             laboratorio3so-worker3-1
-573116aaf2fe   lab3-worker   "./worker"               6 seconds ago   Up 2 seconds                                                             laboratorio3so-worker1-1
-3e1e236c14e3   lab3-worker   "./worker"               6 seconds ago   Up 2 seconds                                                             laboratorio3so-worker5-1
-2064f5b4ba32   lab3-worker   "./worker"               6 seconds ago   Up 2 seconds                                                             laboratorio3so-worker2-1
-087dd426bb48   lab3-worker   "./worker"               6 seconds ago   Up 2 seconds                                                             laboratorio3so-worker4-1
-44510bfec99f   postgres:16   "docker-entrypoint.s…"   6 seconds ago   Exited (0) 2 seconds ago                                                 laboratorio3so-init-1
-3ecf5710e88a   postgres:16   "docker-entrypoint.s…"   7 seconds ago   Up 5 seconds (healthy)     0.0.0.0:5432->5432/tcp, [::]:5432->5432/tcp   laboratorio3so-db-1
+=== 20:39:43 ===
+CONTAINER ID  IMAGE                                 COMMAND               CREATED        STATUS                   PORTS                   NAMES
+6399e8fda0ad  docker.io/library/postgres:16         postgres              4 seconds ago  Up 4 seconds (healthy)   0.0.0.0:5432->5432/tcp  laboratorio3so-db-1
+6497ac19cceb  docker.io/library/postgres:16         sh -c rm -f /comp...  4 seconds ago  Exited (0) 1 second ago  5432/tcp                laboratorio3so-init-1
+acf6820da641  docker.io/library/lab3-worker:latest  ./worker              4 seconds ago  Up Less than a second                            laboratorio3so-worker4-1
+51dee9f7a291  docker.io/library/lab3-worker:latest  ./worker              4 seconds ago  Up Less than a second                            laboratorio3so-worker1-1
+03a39dfe9efe  docker.io/library/lab3-worker:latest  ./worker              4 seconds ago  Up Less than a second                            laboratorio3so-worker3-1
+84e3edda9c3d  docker.io/library/lab3-worker:latest  ./worker              4 seconds ago  Up Less than a second                            laboratorio3so-worker5-1
+4135a35cf897  docker.io/library/lab3-worker:latest  ./worker              4 seconds ago  Up Less than a second                            laboratorio3so-worker2-1
 
-=== 19:29:22 ===
-CONTAINER ID   IMAGE         COMMAND                  CREATED         STATUS                     PORTS                                         NAMES
-27c9e04fd48c   lab3-worker   "./worker"               8 seconds ago   Exited (0) 2 seconds ago                                                 laboratorio3so-worker3-1
-573116aaf2fe   lab3-worker   "./worker"               8 seconds ago   Exited (0) 2 seconds ago                                                 laboratorio3so-worker1-1
-3e1e236c14e3   lab3-worker   "./worker"               8 seconds ago   Exited (0) 2 seconds ago                                                 laboratorio3so-worker5-1
-2064f5b4ba32   lab3-worker   "./worker"               8 seconds ago   Exited (0) 2 seconds ago                                                 laboratorio3so-worker2-1
-087dd426bb48   lab3-worker   "./worker"               8 seconds ago   Exited (0) 2 seconds ago                                                 laboratorio3so-worker4-1
-44510bfec99f   postgres:16   "docker-entrypoint.s…"   8 seconds ago   Exited (0) 5 seconds ago                                                 laboratorio3so-init-1
-3ecf5710e88a   postgres:16   "docker-entrypoint.s…"   9 seconds ago   Up 8 seconds (healthy)     0.0.0.0:5432->5432/tcp, [::]:5432->5432/tcp   laboratorio3so-db-1
+=== 20:39:44 ===
+CONTAINER ID  IMAGE                                 COMMAND               CREATED        STATUS                    PORTS                   NAMES
+6399e8fda0ad  docker.io/library/postgres:16         postgres              5 seconds ago  Up 5 seconds (healthy)    0.0.0.0:5432->5432/tcp  laboratorio3so-db-1
+6497ac19cceb  docker.io/library/postgres:16         sh -c rm -f /comp...  5 seconds ago  Exited (0) 2 seconds ago  5432/tcp                laboratorio3so-init-1
+acf6820da641  docker.io/library/lab3-worker:latest  ./worker              5 seconds ago  Up 1 second                                       laboratorio3so-worker4-1
+51dee9f7a291  docker.io/library/lab3-worker:latest  ./worker              5 seconds ago  Up 1 second                                       laboratorio3so-worker1-1
+03a39dfe9efe  docker.io/library/lab3-worker:latest  ./worker              5 seconds ago  Up 1 second                                       laboratorio3so-worker3-1
+84e3edda9c3d  docker.io/library/lab3-worker:latest  ./worker              5 seconds ago  Up 1 second                                       laboratorio3so-worker5-1
+4135a35cf897  docker.io/library/lab3-worker:latest  ./worker              5 seconds ago  Up 1 second                                       laboratorio3so-worker2-1
 
-=== 19:29:24 ===
-CONTAINER ID   IMAGE         COMMAND                  CREATED          STATUS                     PORTS                                         NAMES
-27c9e04fd48c   lab3-worker   "./worker"               11 seconds ago   Exited (0) 4 seconds ago                                                 laboratorio3so-worker3-1
-573116aaf2fe   lab3-worker   "./worker"               11 seconds ago   Exited (0) 4 seconds ago                                                 laboratorio3so-worker1-1
-3e1e236c14e3   lab3-worker   "./worker"               11 seconds ago   Exited (0) 4 seconds ago                                                 laboratorio3so-worker5-1
-2064f5b4ba32   lab3-worker   "./worker"               11 seconds ago   Exited (0) 4 seconds ago                                                 laboratorio3so-worker2-1
-087dd426bb48   lab3-worker   "./worker"               11 seconds ago   Exited (0) 4 seconds ago                                                 laboratorio3so-worker4-1
-44510bfec99f   postgres:16   "docker-entrypoint.s…"   11 seconds ago   Exited (0) 7 seconds ago                                                 laboratorio3so-init-1
-3ecf5710e88a   postgres:16   "docker-entrypoint.s…"   12 seconds ago   Up 10 seconds (healthy)    0.0.0.0:5432->5432/tcp, [::]:5432->5432/tcp   laboratorio3so-db-1
+=== 20:39:45 ===
+CONTAINER ID  IMAGE                                 COMMAND               CREATED        STATUS                             PORTS                   NAMES
+6399e8fda0ad  docker.io/library/postgres:16         postgres              6 seconds ago  Up 6 seconds (healthy)             0.0.0.0:5432->5432/tcp  laboratorio3so-db-1
+6497ac19cceb  docker.io/library/postgres:16         sh -c rm -f /comp...  6 seconds ago  Exited (0) 3 seconds ago           5432/tcp                laboratorio3so-init-1
+acf6820da641  docker.io/library/lab3-worker:latest  ./worker              6 seconds ago  Exited (0) Less than a second ago                          laboratorio3so-worker4-1
+51dee9f7a291  docker.io/library/lab3-worker:latest  ./worker              6 seconds ago  Exited (0) Less than a second ago                          laboratorio3so-worker1-1
+03a39dfe9efe  docker.io/library/lab3-worker:latest  ./worker              6 seconds ago  Exited (0) Less than a second ago                          laboratorio3so-worker3-1
+84e3edda9c3d  docker.io/library/lab3-worker:latest  ./worker              6 seconds ago  Exited (0) Less than a second ago                          laboratorio3so-worker5-1
+4135a35cf897  docker.io/library/lab3-worker:latest  ./worker              6 seconds ago  Exited (0) Less than a second ago                          laboratorio3so-worker2-1
+
+=== 20:39:46 ===
+CONTAINER ID  IMAGE                                 COMMAND               CREATED        STATUS                    PORTS                   NAMES
+6399e8fda0ad  docker.io/library/postgres:16         postgres              7 seconds ago  Up 7 seconds (healthy)    0.0.0.0:5432->5432/tcp  laboratorio3so-db-1
+6497ac19cceb  docker.io/library/postgres:16         sh -c rm -f /comp...  7 seconds ago  Exited (0) 4 seconds ago  5432/tcp                laboratorio3so-init-1
+acf6820da641  docker.io/library/lab3-worker:latest  ./worker              7 seconds ago  Exited (0) 1 second ago                           laboratorio3so-worker4-1
+51dee9f7a291  docker.io/library/lab3-worker:latest  ./worker              7 seconds ago  Exited (0) 1 second ago                           laboratorio3so-worker1-1
+03a39dfe9efe  docker.io/library/lab3-worker:latest  ./worker              7 seconds ago  Exited (0) 1 second ago                           laboratorio3so-worker3-1
+84e3edda9c3d  docker.io/library/lab3-worker:latest  ./worker              7 seconds ago  Exited (0) 1 second ago                           laboratorio3so-worker5-1
+4135a35cf897  docker.io/library/lab3-worker:latest  ./worker              7 seconds ago  Exited (0) 1 second ago                           laboratorio3so-worker2-1
 
