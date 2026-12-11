@@ -1,0 +1,13 @@
+init-1  | psql:/init.sql:8: NOTICE:  table "result" does not exist, skipping
+init-1  | DROP TABLE
+init-1  | DROP TABLE
+init-1  | psql:/init.sql:9: NOTICE:  table "input" does not exist, skipping
+init-1  | CREATE TABLE
+init-1  | CREATE TABLE
+init-1  | ALTER TABLE
+init-1  | INSERT 0 100
+init-1  |  status  | count 
+init-1  | ---------+-------
+init-1  |  pending |   100
+init-1  | (1 row)
+init-1  | 

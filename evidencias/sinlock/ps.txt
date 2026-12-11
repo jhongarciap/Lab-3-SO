@@ -1,0 +1,30 @@
+=== 19:29:48 ===
+CONTAINER ID   IMAGE         COMMAND                  CREATED         STATUS                              PORTS                                         NAMES
+1cc8f3c045ef   lab3-worker   "./worker"               6 seconds ago   Up 2 seconds                                                                      laboratorio3so-worker1-1
+210a23533aa2   lab3-worker   "./worker"               6 seconds ago   Up 2 seconds                                                                      laboratorio3so-worker4-1
+7820dafd6362   lab3-worker   "./worker"               6 seconds ago   Up 2 seconds                                                                      laboratorio3so-worker2-1
+fb5d3ce66558   lab3-worker   "./worker"               6 seconds ago   Exited (0) Less than a second ago                                                 laboratorio3so-worker3-1
+51973e5e6c53   lab3-worker   "./worker"               6 seconds ago   Up 2 seconds                                                                      laboratorio3so-worker5-1
+df5e36e55b16   postgres:16   "docker-entrypoint.s…"   6 seconds ago   Exited (0) 2 seconds ago                                                          laboratorio3so-init-1
+b8a380c43511   postgres:16   "docker-entrypoint.s…"   6 seconds ago   Up 5 seconds (healthy)              0.0.0.0:5432->5432/tcp, [::]:5432->5432/tcp   laboratorio3so-db-1
+
+=== 19:29:51 ===
+CONTAINER ID   IMAGE         COMMAND                  CREATED         STATUS                     PORTS                                         NAMES
+1cc8f3c045ef   lab3-worker   "./worker"               9 seconds ago   Exited (0) 2 seconds ago                                                 laboratorio3so-worker1-1
+210a23533aa2   lab3-worker   "./worker"               9 seconds ago   Exited (0) 2 seconds ago                                                 laboratorio3so-worker4-1
+7820dafd6362   lab3-worker   "./worker"               9 seconds ago   Exited (0) 2 seconds ago                                                 laboratorio3so-worker2-1
+fb5d3ce66558   lab3-worker   "./worker"               9 seconds ago   Exited (0) 2 seconds ago                                                 laboratorio3so-worker3-1
+51973e5e6c53   lab3-worker   "./worker"               9 seconds ago   Exited (0) 2 seconds ago                                                 laboratorio3so-worker5-1
+df5e36e55b16   postgres:16   "docker-entrypoint.s…"   9 seconds ago   Exited (0) 5 seconds ago                                                 laboratorio3so-init-1
+b8a380c43511   postgres:16   "docker-entrypoint.s…"   9 seconds ago   Up 8 seconds (healthy)     0.0.0.0:5432->5432/tcp, [::]:5432->5432/tcp   laboratorio3so-db-1
+
+=== 19:29:53 ===
+CONTAINER ID   IMAGE         COMMAND                  CREATED          STATUS                     PORTS                                         NAMES
+1cc8f3c045ef   lab3-worker   "./worker"               11 seconds ago   Exited (0) 4 seconds ago                                                 laboratorio3so-worker1-1
+210a23533aa2   lab3-worker   "./worker"               11 seconds ago   Exited (0) 4 seconds ago                                                 laboratorio3so-worker4-1
+7820dafd6362   lab3-worker   "./worker"               11 seconds ago   Exited (0) 4 seconds ago                                                 laboratorio3so-worker2-1
+fb5d3ce66558   lab3-worker   "./worker"               11 seconds ago   Exited (0) 4 seconds ago                                                 laboratorio3so-worker3-1
+51973e5e6c53   lab3-worker   "./worker"               11 seconds ago   Exited (0) 4 seconds ago                                                 laboratorio3so-worker5-1
+df5e36e55b16   postgres:16   "docker-entrypoint.s…"   11 seconds ago   Exited (0) 7 seconds ago                                                 laboratorio3so-init-1
+b8a380c43511   postgres:16   "docker-entrypoint.s…"   11 seconds ago   Up 10 seconds (healthy)    0.0.0.0:5432->5432/tcp, [::]:5432->5432/tcp   laboratorio3so-db-1
+

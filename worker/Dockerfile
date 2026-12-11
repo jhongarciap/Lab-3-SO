@@ -6,7 +6,7 @@ RUN apt-get update && apt-get install -y g++ libpq-dev && rm -rf /var/lib/apt/li
 WORKDIR /app
 COPY worker.cpp .
 
-# -lpq = libreria de Postgres, -lpthread = hilos
-RUN g++ -o worker worker.cpp -lpq -lpthread
+# -I = carpeta donde Debian deja libpq-fe.h, -lpq = libreria de Postgres, -lpthread = hilos
+RUN g++ -o worker worker.cpp -I/usr/include/postgresql -lpq -lpthread
 
 CMD ["./worker"]

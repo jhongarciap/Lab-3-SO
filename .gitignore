@@ -1,0 +1,7 @@
+# Informe (se entrega aparte, no va en el repositorio)
+INFORME.md
+*.docx
+
+# Archivos temporales de Word / LibreOffice mientras un documento esta abierto
+~$*
+.~lock.*#

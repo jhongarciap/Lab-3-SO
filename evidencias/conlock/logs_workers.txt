@@ -1,0 +1,240 @@
+worker1-1  | 2026-12-11T00:29:18.264623679Z [00:29:18.264] [worker1] iniciando con 3 hilos (flock activado)
+worker1-1  | 2026-12-11T00:29:18.281113592Z [00:29:18.280] [worker1-h2] conectado a la base de datos
+worker1-1  | 2026-12-11T00:29:18.282366315Z [00:29:18.282] [worker1-h0] conectado a la base de datos
+worker1-1  | 2026-12-11T00:29:18.282379700Z [00:29:18.282] [worker1-h1] conectado a la base de datos
+worker1-1  | 2026-12-11T00:29:18.284579258Z [00:29:18.284] [worker1-h2] tomo la tarea input_id=7
+worker1-1  | 2026-12-11T00:29:18.287075395Z [00:29:18.285] [worker1-h0] tomo la tarea input_id=8
+worker2-1  | 2026-12-11T00:29:18.224003274Z [00:29:18.223] [worker2] iniciando con 3 hilos (flock activado)
+worker2-1  | 2026-12-11T00:29:18.241664370Z [00:29:18.241] [worker2-h2] conectado a la base de datos
+worker2-1  | 2026-12-11T00:29:18.241693895Z [00:29:18.241] [worker2-h0] conectado a la base de datos
+worker2-1  | 2026-12-11T00:29:18.245339511Z [00:29:18.244] [worker2-h1] conectado a la base de datos
+worker2-1  | 2026-12-11T00:29:18.246900904Z [00:29:18.246] [worker2-h0] tomo la tarea input_id=2
+worker2-1  | 2026-12-11T00:29:18.247877067Z [00:29:18.247] [worker2-h2] tomo la tarea input_id=1
+worker2-1  | 2026-12-11T00:29:18.250769730Z [00:29:18.250] [worker2-h1] tomo la tarea input_id=3
+worker2-1  | 2026-12-11T00:29:18.365111823Z [00:29:18.364] [worker2-h1] guardo resultado id=1 (input 3)
+worker2-1  | 2026-12-11T00:29:18.369363693Z [00:29:18.369] [worker2-h1] tomo la tarea input_id=16
+worker2-1  | 2026-12-11T00:29:18.604875394Z [00:29:18.604] [worker2-h0] guardo resultado id=6 (input 2)
+worker2-1  | 2026-12-11T00:29:18.608982117Z [00:29:18.608] [worker2-h0] tomo la tarea input_id=21
+worker2-1  | 2026-12-11T00:29:18.651268485Z [00:29:18.651] [worker2-h2] guardo resultado id=9 (input 1)
+worker2-1  | 2026-12-11T00:29:18.655869046Z [00:29:18.655] [worker2-h2] tomo la tarea input_id=24
+worker2-1  | 2026-12-11T00:29:18.735201676Z [00:29:18.734] [worker2-h0] guardo resultado id=15 (input 21)
+worker2-1  | 2026-12-11T00:29:18.739280018Z [00:29:18.739] [worker2-h0] tomo la tarea input_id=30
+worker2-1  | 2026-12-11T00:29:18.758893056Z [00:29:18.758] [worker2-h1] guardo resultado id=18 (input 16)
+worker2-1  | 2026-12-11T00:29:18.763310409Z [00:29:18.763] [worker2-h1] tomo la tarea input_id=33
+worker2-1  | 2026-12-11T00:29:18.874684944Z [00:29:18.874] [worker2-h2] guardo resultado id=26 (input 24)
+worker2-1  | 2026-12-11T00:29:18.878815371Z [00:29:18.878] [worker2-h2] tomo la tarea input_id=41
+worker2-1  | 2026-12-11T00:29:19.057927150Z [00:29:19.057] [worker2-h1] guardo resultado id=31 (input 33)
+worker2-1  | 2026-12-11T00:29:19.062323288Z [00:29:19.062] [worker2-h1] tomo la tarea input_id=46
+worker3-1  | 2026-12-11T00:29:18.320166095Z [00:29:18.316] [worker3] iniciando con 3 hilos (flock activado)
+worker3-1  | 2026-12-11T00:29:18.331147607Z [00:29:18.330] [worker3-h0] conectado a la base de datos
+worker3-1  | 2026-12-11T00:29:18.331173305Z [00:29:18.330] [worker3-h2] conectado a la base de datos
+worker3-1  | 2026-12-11T00:29:18.331424682Z [00:29:18.331] [worker3-h1] conectado a la base de datos
+worker3-1  | 2026-12-11T00:29:18.334093628Z [00:29:18.333] [worker3-h2] tomo la tarea input_id=13
+worker3-1  | 2026-12-11T00:29:18.334558017Z [00:29:18.334] [worker3-h0] tomo la tarea input_id=14
+worker3-1  | 2026-12-11T00:29:18.337086694Z [00:29:18.336] [worker3-h1] tomo la tarea input_id=15
+worker3-1  | 2026-12-11T00:29:18.452030274Z [00:29:18.451] [worker3-h1] guardo resultado id=5 (input 15)
+worker3-1  | 2026-12-11T00:29:18.455905265Z [00:29:18.455] [worker3-h1] tomo la tarea input_id=20
+worker3-1  | 2026-12-11T00:29:18.693029639Z [00:29:18.692] [worker3-h0] guardo resultado id=13 (input 14)
+worker3-1  | 2026-12-11T00:29:18.697196943Z [00:29:18.696] [worker3-h0] tomo la tarea input_id=28
+worker3-1  | 2026-12-11T00:29:18.737400627Z [00:29:18.737] [worker3-h2] guardo resultado id=16 (input 13)
+worker3-1  | 2026-12-11T00:29:18.741475379Z [00:29:18.741] [worker3-h2] tomo la tarea input_id=31
+worker3-1  | 2026-12-11T00:29:18.823451873Z [00:29:18.823] [worker3-h0] guardo resultado id=23 (input 28)
+worker3-1  | 2026-12-11T00:29:18.827206346Z [00:29:18.827] [worker3-h0] tomo la tarea input_id=38
+worker3-1  | 2026-12-11T00:29:18.846586626Z [00:29:18.846] [worker3-h1] guardo resultado id=25 (input 20)
+worker3-1  | 2026-12-11T00:29:18.850744063Z [00:29:18.850] [worker3-h1] tomo la tarea input_id=40
+worker5-1  | 2026-12-11T00:29:18.300184918Z [00:29:18.299] [worker5] iniciando con 3 hilos (flock activado)
+worker4-1  | 2026-12-11T00:29:18.238358574Z [00:29:18.237] [worker4] iniciando con 3 hilos (flock activado)
+worker1-1  | 2026-12-11T00:29:18.289512879Z [00:29:18.289] [worker1-h1] tomo la tarea input_id=9
+worker2-1  | 2026-12-11T00:29:19.118999897Z [00:29:19.118] [worker2-h0] guardo resultado id=34 (input 30)
+worker3-1  | 2026-12-11T00:29:18.961235895Z [00:29:18.960] [worker3-h2] guardo resultado id=30 (input 31)
+worker5-1  | 2026-12-11T00:29:18.314797017Z [00:29:18.314] [worker5-h1] conectado a la base de datos
+worker4-1  | 2026-12-11T00:29:18.260199016Z [00:29:18.260] [worker4-h0] conectado a la base de datos
+worker1-1  | 2026-12-11T00:29:18.403965357Z [00:29:18.403] [worker1-h1] guardo resultado id=3 (input 9)
+worker2-1  | 2026-12-11T00:29:19.122233241Z [00:29:19.121] [worker2-h2] guardo resultado id=35 (input 41)
+worker2-1  | 2026-12-11T00:29:19.122847349Z [00:29:19.122] [worker2-h0] tomo la tarea input_id=49
+worker2-1  | 2026-12-11T00:29:19.126195814Z [00:29:19.125] [worker2-h2] tomo la tarea input_id=50
+worker2-1  | 2026-12-11T00:29:19.326618331Z [00:29:19.326] [worker2-h2] guardo resultado id=46 (input 50)
+worker2-1  | 2026-12-11T00:29:19.332710457Z [00:29:19.332] [worker2-h2] tomo la tarea input_id=61
+worker2-1  | 2026-12-11T00:29:19.407228835Z [00:29:19.407] [worker2-h0] guardo resultado id=50 (input 49)
+worker2-1  | 2026-12-11T00:29:19.411028087Z [00:29:19.410] [worker2-h0] tomo la tarea input_id=65
+worker2-1  | 2026-12-11T00:29:19.430269244Z [00:29:19.429] [worker2-h1] guardo resultado id=53 (input 46)
+worker2-1  | 2026-12-11T00:29:19.434041070Z [00:29:19.433] [worker2-h1] tomo la tarea input_id=67
+worker2-1  | 2026-12-11T00:29:19.625548753Z [00:29:19.625] [worker2-h2] guardo resultado id=61 (input 61)
+worker2-1  | 2026-12-11T00:29:19.629324504Z [00:29:19.629] [worker2-h2] tomo la tarea input_id=76
+worker2-1  | 2026-12-11T00:29:19.668645011Z [00:29:19.668] [worker2-h1] guardo resultado id=64 (input 67)
+worker2-1  | 2026-12-11T00:29:19.672835425Z [00:29:19.672] [worker2-h1] tomo la tarea input_id=79
+worker2-1  | 2026-12-11T00:29:19.869306058Z [00:29:19.869] [worker2-h0] guardo resultado id=71 (input 65)
+worker5-1  | 2026-12-11T00:29:18.314826653Z [00:29:18.314] [worker5-h2] conectado a la base de datos
+worker5-1  | 2026-12-11T00:29:18.314867864Z [00:29:18.314] [worker5-h0] conectado a la base de datos
+worker5-1  | 2026-12-11T00:29:18.320979744Z [00:29:18.320] [worker5-h2] tomo la tarea input_id=10
+worker5-1  | 2026-12-11T00:29:18.322443558Z [00:29:18.321] [worker5-h1] tomo la tarea input_id=11
+worker5-1  | 2026-12-11T00:29:18.325189943Z [00:29:18.324] [worker5-h0] tomo la tarea input_id=12
+worker5-1  | 2026-12-11T00:29:18.436131181Z [00:29:18.435] [worker5-h1] guardo resultado id=4 (input 11)
+worker5-1  | 2026-12-11T00:29:18.440417175Z [00:29:18.440] [worker5-h1] tomo la tarea input_id=19
+worker5-1  | 2026-12-11T00:29:18.684026323Z [00:29:18.683] [worker5-h0] guardo resultado id=11 (input 12)
+worker5-1  | 2026-12-11T00:29:18.688137720Z [00:29:18.687] [worker5-h0] tomo la tarea input_id=26
+worker5-1  | 2026-12-11T00:29:18.726195646Z [00:29:18.725] [worker5-h2] guardo resultado id=14 (input 10)
+worker5-1  | 2026-12-11T00:29:18.730562414Z [00:29:18.730] [worker5-h2] tomo la tarea input_id=29
+worker5-1  | 2026-12-11T00:29:18.813975506Z [00:29:18.813] [worker5-h0] guardo resultado id=22 (input 26)
+worker5-1  | 2026-12-11T00:29:18.818757314Z [00:29:18.818] [worker5-h0] tomo la tarea input_id=37
+worker5-1  | 2026-12-11T00:29:18.830243226Z [00:29:18.829] [worker5-h1] guardo resultado id=24 (input 19)
+worker1-1  | 2026-12-11T00:29:18.408162908Z [00:29:18.407] [worker1-h1] tomo la tarea input_id=18
+worker1-1  | 2026-12-11T00:29:18.645446700Z [00:29:18.645] [worker1-h0] guardo resultado id=8 (input 8)
+worker1-1  | 2026-12-11T00:29:18.650014426Z [00:29:18.649] [worker1-h0] tomo la tarea input_id=23
+worker1-1  | 2026-12-11T00:29:18.688701696Z [00:29:18.688] [worker1-h2] guardo resultado id=12 (input 7)
+worker1-1  | 2026-12-11T00:29:18.693526907Z [00:29:18.693] [worker1-h2] tomo la tarea input_id=27
+worker1-1  | 2026-12-11T00:29:18.776502199Z [00:29:18.776] [worker1-h0] guardo resultado id=19 (input 23)
+worker1-1  | 2026-12-11T00:29:18.780402317Z [00:29:18.780] [worker1-h0] tomo la tarea input_id=34
+worker1-1  | 2026-12-11T00:29:18.798441772Z [00:29:18.798] [worker1-h1] guardo resultado id=21 (input 18)
+worker1-1  | 2026-12-11T00:29:18.803126629Z [00:29:18.802] [worker1-h1] tomo la tarea input_id=36
+worker1-1  | 2026-12-11T00:29:18.912213298Z [00:29:18.911] [worker1-h2] guardo resultado id=28 (input 27)
+worker1-1  | 2026-12-11T00:29:18.917114550Z [00:29:18.916] [worker1-h2] tomo la tarea input_id=43
+worker1-1  | 2026-12-11T00:29:19.098164426Z [00:29:19.097] [worker1-h1] guardo resultado id=33 (input 36)
+worker1-1  | 2026-12-11T00:29:19.103716808Z [00:29:19.103] [worker1-h1] tomo la tarea input_id=48
+worker1-1  | 2026-12-11T00:29:19.160490785Z [00:29:19.160] [worker1-h0] guardo resultado id=40 (input 34)
+worker1-1  | 2026-12-11T00:29:19.161086516Z [00:29:19.160] [worker1-h2] guardo resultado id=41 (input 43)
+worker1-1  | 2026-12-11T00:29:19.164650815Z [00:29:19.164] [worker1-h0] tomo la tarea input_id=55
+worker1-1  | 2026-12-11T00:29:19.166124477Z [00:29:19.165] [worker1-h2] tomo la tarea input_id=56
+worker1-1  | 2026-12-11T00:29:19.367123066Z [00:29:19.366] [worker1-h2] guardo resultado id=48 (input 56)
+worker1-1  | 2026-12-11T00:29:19.371618023Z [00:29:19.371] [worker1-h2] tomo la tarea input_id=63
+worker1-1  | 2026-12-11T00:29:19.449250494Z [00:29:19.448] [worker1-h0] guardo resultado id=55 (input 55)
+worker1-1  | 2026-12-11T00:29:19.455119287Z [00:29:19.454] [worker1-h0] tomo la tarea input_id=70
+worker1-1  | 2026-12-11T00:29:19.471328726Z [00:29:19.471] [worker1-h1] guardo resultado id=56 (input 48)
+worker1-1  | 2026-12-11T00:29:19.476122152Z [00:29:19.475] [worker1-h1] tomo la tarea input_id=71
+worker1-1  | 2026-12-11T00:29:19.664235044Z [00:29:19.663] [worker1-h2] guardo resultado id=63 (input 63)
+worker1-1  | 2026-12-11T00:29:19.669153693Z [00:29:19.668] [worker1-h2] tomo la tarea input_id=78
+worker3-1  | 2026-12-11T00:29:18.966129060Z [00:29:18.965] [worker3-h2] tomo la tarea input_id=45
+worker3-1  | 2026-12-11T00:29:19.146435154Z [00:29:19.146] [worker3-h1] guardo resultado id=39 (input 40)
+worker3-1  | 2026-12-11T00:29:19.151466660Z [00:29:19.151] [worker3-h1] tomo la tarea input_id=53
+worker3-1  | 2026-12-11T00:29:19.206835079Z [00:29:19.206] [worker3-h0] guardo resultado id=44 (input 38)
+worker3-1  | 2026-12-11T00:29:19.208760877Z [00:29:19.208] [worker3-h2] guardo resultado id=45 (input 45)
+worker3-1  | 2026-12-11T00:29:19.210221211Z [00:29:19.210] [worker3-h0] tomo la tarea input_id=59
+worker3-1  | 2026-12-11T00:29:19.212837914Z [00:29:19.212] [worker3-h2] tomo la tarea input_id=60
+worker3-1  | 2026-12-11T00:29:19.413071712Z [00:29:19.412] [worker3-h2] guardo resultado id=51 (input 60)
+worker3-1  | 2026-12-11T00:29:19.417091512Z [00:29:19.416] [worker3-h2] tomo la tarea input_id=66
+worker3-1  | 2026-12-11T00:29:19.494012407Z [00:29:19.493] [worker3-h0] guardo resultado id=58 (input 59)
+worker3-1  | 2026-12-11T00:29:19.498230525Z [00:29:19.497] [worker3-h0] tomo la tarea input_id=73
+worker3-1  | 2026-12-11T00:29:19.519735390Z [00:29:19.519] [worker3-h1] guardo resultado id=60 (input 53)
+worker3-1  | 2026-12-11T00:29:19.524017838Z [00:29:19.523] [worker3-h1] tomo la tarea input_id=75
+worker3-1  | 2026-12-11T00:29:19.710590485Z [00:29:19.710] [worker3-h2] guardo resultado id=67 (input 66)
+worker3-1  | 2026-12-11T00:29:19.716881973Z [00:29:19.716] [worker3-h2] tomo la tarea input_id=83
+worker3-1  | 2026-12-11T00:29:19.758621252Z [00:29:19.758] [worker3-h1] guardo resultado id=70 (input 75)
+worker3-1  | 2026-12-11T00:29:19.762877346Z [00:29:19.762] [worker3-h1] tomo la tarea input_id=85
+worker3-1  | 2026-12-11T00:29:19.956357480Z [00:29:19.956] [worker3-h0] guardo resultado id=78 (input 73)
+worker3-1  | 2026-12-11T00:29:19.960752318Z [00:29:19.960] [worker3-h0] tomo la tarea input_id=93
+worker3-1  | 2026-12-11T00:29:20.002818298Z [00:29:20.002] [worker3-h2] guardo resultado id=82 (input 83)
+worker3-1  | 2026-12-11T00:29:20.007118086Z [00:29:20.006] [worker3-h2] tomo la tarea input_id=97
+worker3-1  | 2026-12-11T00:29:20.056042121Z [00:29:20.055] [worker3-h1] guardo resultado id=85 (input 85)
+worker3-1  | 2026-12-11T00:29:20.060135757Z [00:29:20.059] [worker3-h1] tomo la tarea input_id=100
+worker3-1  | 2026-12-11T00:29:20.258738962Z [00:29:20.258] [worker3-h0] guardo resultado id=90 (input 93)
+worker3-1  | 2026-12-11T00:29:20.262310340Z [00:29:20.261] [worker3-h0] no hay mas tareas pendientes, termino
+worker3-1  | 2026-12-11T00:29:20.383120042Z [00:29:20.382] [worker3-h1] guardo resultado id=96 (input 100)
+worker3-1  | 2026-12-11T00:29:20.386265992Z [00:29:20.385] [worker3-h1] no hay mas tareas pendientes, termino
+worker3-1  | 2026-12-11T00:29:20.461370481Z [00:29:20.460] [worker3-h2] guardo resultado id=100 (input 97)
+worker3-1  | 2026-12-11T00:29:20.467986512Z [00:29:20.467] [worker3-h2] no hay mas tareas pendientes, termino
+worker3-1  | 2026-12-11T00:29:20.468033339Z [00:29:20.467] [worker3] FIN. Tareas procesadas por este contenedor: 20
+worker4-1  | 2026-12-11T00:29:18.260834211Z [00:29:18.260] [worker4-h1] conectado a la base de datos
+worker4-1  | 2026-12-11T00:29:18.262685217Z [00:29:18.262] [worker4-h2] conectado a la base de datos
+worker4-1  | 2026-12-11T00:29:18.264380064Z [00:29:18.264] [worker4-h0] tomo la tarea input_id=4
+worker4-1  | 2026-12-11T00:29:18.267970683Z [00:29:18.267] [worker4-h1] tomo la tarea input_id=5
+worker4-1  | 2026-12-11T00:29:18.269960355Z [00:29:18.268] [worker4-h2] tomo la tarea input_id=6
+worker4-1  | 2026-12-11T00:29:18.382289726Z [00:29:18.382] [worker4-h1] guardo resultado id=2 (input 5)
+worker4-1  | 2026-12-11T00:29:18.386493641Z [00:29:18.386] [worker4-h1] tomo la tarea input_id=17
+worker4-1  | 2026-12-11T00:29:18.623146748Z [00:29:18.622] [worker4-h0] guardo resultado id=7 (input 4)
+worker4-1  | 2026-12-11T00:29:18.626732271Z [00:29:18.626] [worker4-h0] tomo la tarea input_id=22
+worker4-1  | 2026-12-11T00:29:18.672637157Z [00:29:18.672] [worker4-h2] guardo resultado id=10 (input 6)
+worker4-1  | 2026-12-11T00:29:18.677774137Z [00:29:18.677] [worker4-h2] tomo la tarea input_id=25
+worker4-1  | 2026-12-11T00:29:18.753665985Z [00:29:18.753] [worker4-h0] guardo resultado id=17 (input 22)
+worker4-1  | 2026-12-11T00:29:18.757611967Z [00:29:18.757] [worker4-h0] tomo la tarea input_id=32
+worker4-1  | 2026-12-11T00:29:18.777479390Z [00:29:18.777] [worker4-h1] guardo resultado id=20 (input 17)
+worker4-1  | 2026-12-11T00:29:18.783218151Z [00:29:18.782] [worker4-h1] tomo la tarea input_id=35
+worker4-1  | 2026-12-11T00:29:18.896815312Z [00:29:18.896] [worker4-h2] guardo resultado id=27 (input 25)
+worker4-1  | 2026-12-11T00:29:18.901351948Z [00:29:18.901] [worker4-h2] tomo la tarea input_id=42
+worker4-1  | 2026-12-11T00:29:19.076902824Z [00:29:19.076] [worker4-h1] guardo resultado id=32 (input 35)
+worker4-1  | 2026-12-11T00:29:19.081434639Z [00:29:19.081] [worker4-h1] tomo la tarea input_id=47
+worker4-1  | 2026-12-11T00:29:19.138059633Z [00:29:19.137] [worker4-h0] guardo resultado id=37 (input 32)
+worker4-1  | 2026-12-11T00:29:19.145804116Z [00:29:19.145] [worker4-h0] tomo la tarea input_id=52
+worker4-1  | 2026-12-11T00:29:19.146387003Z [00:29:19.146] [worker4-h2] guardo resultado id=38 (input 42)
+worker4-1  | 2026-12-11T00:29:19.152936000Z [00:29:19.152] [worker4-h2] tomo la tarea input_id=54
+worker4-1  | 2026-12-11T00:29:19.353726484Z [00:29:19.353] [worker4-h2] guardo resultado id=47 (input 54)
+worker4-1  | 2026-12-11T00:29:19.357782768Z [00:29:19.357] [worker4-h2] tomo la tarea input_id=62
+worker4-1  | 2026-12-11T00:29:19.430241961Z [00:29:19.429] [worker4-h0] guardo resultado id=52 (input 52)
+worker4-1  | 2026-12-11T00:29:19.436797953Z [00:29:19.436] [worker4-h0] tomo la tarea input_id=68
+worker4-1  | 2026-12-11T00:29:19.448648428Z [00:29:19.448] [worker4-h1] guardo resultado id=54 (input 47)
+worker4-1  | 2026-12-11T00:29:19.453129883Z [00:29:19.452] [worker4-h1] tomo la tarea input_id=69
+worker4-1  | 2026-12-11T00:29:19.650718443Z [00:29:19.650] [worker4-h2] guardo resultado id=62 (input 62)
+worker4-1  | 2026-12-11T00:29:19.656260277Z [00:29:19.656] [worker4-h2] tomo la tarea input_id=77
+worker4-1  | 2026-12-11T00:29:19.687385649Z [00:29:19.687] [worker4-h1] guardo resultado id=65 (input 69)
+worker4-1  | 2026-12-11T00:29:19.691599560Z [00:29:19.691] [worker4-h1] tomo la tarea input_id=80
+worker4-1  | 2026-12-11T00:29:19.895359889Z [00:29:19.895] [worker4-h0] guardo resultado id=72 (input 68)
+worker4-1  | 2026-12-11T00:29:19.899513758Z [00:29:19.899] [worker4-h0] tomo la tarea input_id=87
+worker4-1  | 2026-12-11T00:29:19.942797287Z [00:29:19.942] [worker4-h2] guardo resultado id=75 (input 77)
+worker4-1  | 2026-12-11T00:29:19.946791685Z [00:29:19.946] [worker4-h2] tomo la tarea input_id=90
+worker4-1  | 2026-12-11T00:29:19.986330942Z [00:29:19.985] [worker4-h1] guardo resultado id=80 (input 80)
+worker4-1  | 2026-12-11T00:29:19.990967937Z [00:29:19.990] [worker4-h1] tomo la tarea input_id=95
+worker4-1  | 2026-12-11T00:29:20.197995408Z [00:29:20.197] [worker4-h0] guardo resultado id=87 (input 87)
+worker4-1  | 2026-12-11T00:29:20.201475487Z [00:29:20.201] [worker4-h0] no hay mas tareas pendientes, termino
+worker4-1  | 2026-12-11T00:29:20.313690006Z [00:29:20.313] [worker4-h1] guardo resultado id=92 (input 95)
+worker4-1  | 2026-12-11T00:29:20.317264752Z [00:29:20.316] [worker4-h1] no hay mas tareas pendientes, termino
+worker4-1  | 2026-12-11T00:29:20.398703977Z [00:29:20.398] [worker4-h2] guardo resultado id=97 (input 90)
+worker4-1  | 2026-12-11T00:29:20.402065853Z [00:29:20.401] [worker4-h2] no hay mas tareas pendientes, termino
+worker4-1  | 2026-12-11T00:29:20.403484351Z [00:29:20.403] [worker4] FIN. Tareas procesadas por este contenedor: 20
+worker5-1  | 2026-12-11T00:29:18.834254577Z [00:29:18.834] [worker5-h1] tomo la tarea input_id=39
+worker1-1  | 2026-12-11T00:29:19.710131236Z [00:29:19.709] [worker1-h1] guardo resultado id=68 (input 71)
+worker1-1  | 2026-12-11T00:29:19.713953606Z [00:29:19.713] [worker1-h1] tomo la tarea input_id=82
+worker1-1  | 2026-12-11T00:29:19.913774739Z [00:29:19.913] [worker1-h0] guardo resultado id=73 (input 70)
+worker1-1  | 2026-12-11T00:29:19.918102797Z [00:29:19.917] [worker1-h0] tomo la tarea input_id=88
+worker1-1  | 2026-12-11T00:29:19.954928184Z [00:29:19.954] [worker1-h2] guardo resultado id=77 (input 78)
+worker1-1  | 2026-12-11T00:29:19.958697336Z [00:29:19.958] [worker1-h2] tomo la tarea input_id=92
+worker1-1  | 2026-12-11T00:29:20.006517491Z [00:29:20.006] [worker1-h1] guardo resultado id=83 (input 82)
+worker1-1  | 2026-12-11T00:29:20.010465931Z [00:29:20.010] [worker1-h1] tomo la tarea input_id=98
+worker1-1  | 2026-12-11T00:29:20.218222166Z [00:29:20.217] [worker1-h0] guardo resultado id=88 (input 88)
+worker1-1  | 2026-12-11T00:29:20.221642689Z [00:29:20.221] [worker1-h0] no hay mas tareas pendientes, termino
+worker1-1  | 2026-12-11T00:29:20.333276282Z [00:29:20.332] [worker1-h1] guardo resultado id=93 (input 98)
+worker1-1  | 2026-12-11T00:29:20.336531981Z [00:29:20.336] [worker1-h1] no hay mas tareas pendientes, termino
+worker1-1  | 2026-12-11T00:29:20.411904533Z [00:29:20.411] [worker1-h2] guardo resultado id=98 (input 92)
+worker1-1  | 2026-12-11T00:29:20.414783565Z [00:29:20.414] [worker1-h2] no hay mas tareas pendientes, termino
+worker1-1  | 2026-12-11T00:29:20.415020075Z [00:29:20.414] [worker1] FIN. Tareas procesadas por este contenedor: 20
+worker2-1  | 2026-12-11T00:29:19.873645416Z [00:29:19.873] [worker2-h0] tomo la tarea input_id=86
+worker2-1  | 2026-12-11T00:29:19.915229052Z [00:29:19.915] [worker2-h2] guardo resultado id=74 (input 76)
+worker2-1  | 2026-12-11T00:29:19.920346092Z [00:29:19.920] [worker2-h2] tomo la tarea input_id=89
+worker2-1  | 2026-12-11T00:29:19.966303750Z [00:29:19.966] [worker2-h1] guardo resultado id=79 (input 79)
+worker2-1  | 2026-12-11T00:29:19.970301172Z [00:29:19.970] [worker2-h1] tomo la tarea input_id=94
+worker2-1  | 2026-12-11T00:29:20.173079557Z [00:29:20.172] [worker2-h0] guardo resultado id=86 (input 86)
+worker2-1  | 2026-12-11T00:29:20.176599877Z [00:29:20.176] [worker2-h0] no hay mas tareas pendientes, termino
+worker2-1  | 2026-12-11T00:29:20.293284405Z [00:29:20.292] [worker2-h1] guardo resultado id=91 (input 94)
+worker2-1  | 2026-12-11T00:29:20.296256109Z [00:29:20.295] [worker2-h1] no hay mas tareas pendientes, termino
+worker2-1  | 2026-12-11T00:29:20.372437766Z [00:29:20.372] [worker2-h2] guardo resultado id=95 (input 89)
+worker2-1  | 2026-12-11T00:29:20.375783258Z [00:29:20.375] [worker2-h2] no hay mas tareas pendientes, termino
+worker2-1  | 2026-12-11T00:29:20.375908271Z [00:29:20.375] [worker2] FIN. Tareas procesadas por este contenedor: 20
+worker5-1  | 2026-12-11T00:29:18.949961783Z [00:29:18.949] [worker5-h2] guardo resultado id=29 (input 29)
+worker5-1  | 2026-12-11T00:29:18.953810389Z [00:29:18.953] [worker5-h2] tomo la tarea input_id=44
+worker5-1  | 2026-12-11T00:29:19.127737891Z [00:29:19.127] [worker5-h1] guardo resultado id=36 (input 39)
+worker5-1  | 2026-12-11T00:29:19.132109115Z [00:29:19.131] [worker5-h1] tomo la tarea input_id=51
+worker5-1  | 2026-12-11T00:29:19.197880024Z [00:29:19.197] [worker5-h2] guardo resultado id=42 (input 44)
+worker5-1  | 2026-12-11T00:29:19.198454098Z [00:29:19.198] [worker5-h0] guardo resultado id=43 (input 37)
+worker5-1  | 2026-12-11T00:29:19.202064187Z [00:29:19.201] [worker5-h2] tomo la tarea input_id=57
+worker5-1  | 2026-12-11T00:29:19.204062404Z [00:29:19.203] [worker5-h0] tomo la tarea input_id=58
+worker5-1  | 2026-12-11T00:29:19.402674349Z [00:29:19.402] [worker5-h2] guardo resultado id=49 (input 57)
+worker5-1  | 2026-12-11T00:29:19.406621114Z [00:29:19.406] [worker5-h2] tomo la tarea input_id=64
+worker5-1  | 2026-12-11T00:29:19.488191781Z [00:29:19.487] [worker5-h0] guardo resultado id=57 (input 58)
+worker5-1  | 2026-12-11T00:29:19.492599951Z [00:29:19.492] [worker5-h0] tomo la tarea input_id=72
+worker5-1  | 2026-12-11T00:29:19.499233135Z [00:29:19.499] [worker5-h1] guardo resultado id=59 (input 51)
+worker5-1  | 2026-12-11T00:29:19.503165778Z [00:29:19.502] [worker5-h1] tomo la tarea input_id=74
+worker5-1  | 2026-12-11T00:29:19.699386385Z [00:29:19.699] [worker5-h2] guardo resultado id=66 (input 64)
+worker5-1  | 2026-12-11T00:29:19.705165903Z [00:29:19.704] [worker5-h2] tomo la tarea input_id=81
+worker5-1  | 2026-12-11T00:29:19.737170721Z [00:29:19.736] [worker5-h1] guardo resultado id=69 (input 74)
+worker5-1  | 2026-12-11T00:29:19.741232829Z [00:29:19.740] [worker5-h1] tomo la tarea input_id=84
+worker5-1  | 2026-12-11T00:29:19.951263291Z [00:29:19.950] [worker5-h0] guardo resultado id=76 (input 72)
+worker5-1  | 2026-12-11T00:29:19.955806571Z [00:29:19.955] [worker5-h0] tomo la tarea input_id=91
+worker5-1  | 2026-12-11T00:29:19.991753014Z [00:29:19.991] [worker5-h2] guardo resultado id=81 (input 81)
+worker5-1  | 2026-12-11T00:29:19.996449851Z [00:29:19.996] [worker5-h2] tomo la tarea input_id=96
+worker5-1  | 2026-12-11T00:29:20.034749143Z [00:29:20.034] [worker5-h1] guardo resultado id=84 (input 84)
+worker5-1  | 2026-12-11T00:29:20.039026948Z [00:29:20.038] [worker5-h1] tomo la tarea input_id=99
+worker5-1  | 2026-12-11T00:29:20.254291989Z [00:29:20.254] [worker5-h0] guardo resultado id=89 (input 91)
+worker5-1  | 2026-12-11T00:29:20.257741798Z [00:29:20.257] [worker5-h0] no hay mas tareas pendientes, termino
+worker5-1  | 2026-12-11T00:29:20.362020051Z [00:29:20.361] [worker5-h1] guardo resultado id=94 (input 99)
+worker5-1  | 2026-12-11T00:29:20.365146439Z [00:29:20.364] [worker5-h1] no hay mas tareas pendientes, termino
+worker5-1  | 2026-12-11T00:29:20.450717699Z [00:29:20.450] [worker5-h2] guardo resultado id=99 (input 96)
+worker5-1  | 2026-12-11T00:29:20.454567979Z [00:29:20.454] [worker5-h2] no hay mas tareas pendientes, termino
+worker5-1  | 2026-12-11T00:29:20.455347827Z [00:29:20.455] [worker5] FIN. Tareas procesadas por este contenedor: 20

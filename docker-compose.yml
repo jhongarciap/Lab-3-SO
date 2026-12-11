@@ -1,6 +1,9 @@
 # Laboratorio 3 SO - Concurrencia con contenedores
 # 1 base de datos + 1 contenedor que inicializa + 5 workers
 
+# Nombre fijo del proyecto: asi el volumen siempre se llama laboratorio3so_compartido
+name: laboratorio3so
+
 # Configuracion comun de todos los workers (para no repetirla 5 veces)
 x-worker: &worker
   build: ./worker
