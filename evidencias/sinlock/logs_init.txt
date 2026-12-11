@@ -1,7 +1,7 @@
-init-1  | psql:/init.sql:8: NOTICE:  table "result" does not exist, skipping
+init-1  | psql:/init.sql:5: NOTICE:  table "result" does not exist, skipping
 init-1  | DROP TABLE
 init-1  | DROP TABLE
-init-1  | psql:/init.sql:9: NOTICE:  table "input" does not exist, skipping
+init-1  | psql:/init.sql:6: NOTICE:  table "input" does not exist, skipping
 init-1  | CREATE TABLE
 init-1  | CREATE TABLE
 init-1  | ALTER TABLE

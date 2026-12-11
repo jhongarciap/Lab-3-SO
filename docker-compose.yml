@@ -1,10 +1,9 @@
 # Laboratorio 3 SO - Concurrencia con contenedores
-# 1 base de datos + 1 contenedor que inicializa + 5 workers
+# Levanta: la base de datos (db), el que crea las tablas (init) y 5 workers
 
-# Nombre fijo del proyecto: asi el volumen siempre se llama laboratorio3so_compartido
 name: laboratorio3so
 
-# Configuracion comun de todos los workers (para no repetirla 5 veces)
+# Lo que tienen en comun los 5 workers (se escribe una vez y se reusa abajo)
 x-worker: &worker
   build: ./worker
   image: lab3-worker
@@ -13,14 +12,16 @@ x-worker: &worker
     PGUSER: postgres
     PGPASSWORD: postgres
     PGDATABASE: laboratorio
-    USAR_LOCK: "1"          # ponga "0" para quitar el flock y ver la condicion de carrera
+    USAR_LOCK: "1"          # con "0" se quita el lock del archivo, para ver el error
   volumes:
-    - compartido:/compartido   # sistema de archivos compartido por todos
+    - compartido:/compartido   # carpeta que comparten todos los contenedores
+  # los workers arrancan solo cuando init ya termino de crear las tablas
   depends_on:
     init:
       condition: service_completed_successfully
 
 services:
+  # La base de datos
   db:
     image: docker.io/library/postgres:16
     environment:
@@ -29,12 +30,13 @@ services:
       POSTGRES_DB: laboratorio
     ports:
       - "5432:5432"
+    # revisa cada 2 segundos si la base de datos ya esta lista
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres -d laboratorio"]
       interval: 2s
       retries: 15
 
-  # Contenedor que crea las tablas e inserta los datos de prueba, y se apaga
+  # Crea las tablas, mete las 100 tareas y se apaga
   init:
     image: docker.io/library/postgres:16
     environment:
@@ -45,12 +47,14 @@ services:
     volumes:
       - ./db/init.sql:/init.sql:ro
       - compartido:/compartido
-    # ademas de crear las tablas, limpia los archivos compartidos de la corrida anterior
+    # borra los archivos de la corrida anterior y corre init.sql
     command: sh -c "rm -f /compartido/* && chmod 777 /compartido && psql -f /init.sql"
+    # espera a que la base de datos este lista
     depends_on:
       db:
         condition: service_healthy
 
+  # Los 5 workers: iguales, solo cambia el nombre
   worker1:
     <<: *worker
     environment:

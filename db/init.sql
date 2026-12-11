@@ -1,38 +1,34 @@
--- ============================================================
 -- Laboratorio 3 - Sistemas Operativos
--- Script de creacion de tablas y datos iniciales
--- Lo ejecuta el contenedor "init" una sola vez antes de los workers
--- ============================================================
+-- Crea las tablas y mete las 100 tareas. Lo corre el contenedor "init" antes de los workers.
 
--- Si ya existian (por una corrida anterior) las borramos para empezar limpio
+-- Si quedaron tablas de una corrida anterior, se borran para empezar de cero
 DROP TABLE IF EXISTS result;
 DROP TABLE IF EXISTS input;
 
--- Tabla de entrada: las "tareas" que los workers deben procesar
+-- Tabla de tareas: lo que los workers tienen que hacer
 CREATE TABLE input (
-    id          SERIAL PRIMARY KEY,
-    description TEXT NOT NULL,
-    status      VARCHAR(20) DEFAULT 'pending'   -- pending, in_process, processed
+    id          SERIAL PRIMARY KEY,             -- 1, 2, 3... lo pone la base de datos
+    description TEXT NOT NULL,                  -- el texto de la tarea
+    status      VARCHAR(20) DEFAULT 'pending'   -- pending, in_process o processed
 );
 
--- Tabla de resultados: aqui escriben TODOS los workers al tiempo
--- El id es SERIAL => el autoincremental lo maneja Postgres, no nosotros
+-- Tabla de resultados: aqui guardan los 5 workers
 CREATE TABLE result (
-    id                SERIAL PRIMARY KEY,
-    input_id          INT REFERENCES input(id),
-    worker_identifier VARCHAR(50) NOT NULL,
-    result            TEXT NOT NULL,
-    date              TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    id                SERIAL PRIMARY KEY,                  -- lo pone la base de datos
+    input_id          INT REFERENCES input(id),            -- que tarea era
+    worker_identifier VARCHAR(50) NOT NULL,                -- que worker la hizo
+    result            TEXT NOT NULL,                       -- el texto ya procesado
+    date              TIMESTAMP DEFAULT CURRENT_TIMESTAMP  -- cuando se guardo
 );
 
--- Para asegurar que un mismo input no quede procesado dos veces
--- (si por error dos workers tomaran el mismo, la BD rechaza el segundo)
+-- Una tarea solo puede tener un resultado (si alguien la guarda dos veces, da error)
 ALTER TABLE result ADD CONSTRAINT result_input_unico UNIQUE (input_id);
 
--- Insertamos 100 registros de prueba, todos en 'pending'
+-- Las 100 tareas: generate_series da los numeros del 1 al 100
+-- y por cada uno se mete una fila con el texto "tarea numero N - ..."
 INSERT INTO input (description)
 SELECT 'tarea numero ' || i || ' - texto de prueba para procesar'
 FROM generate_series(1, 100) AS i;
 
--- Mostramos cuantos quedaron
+-- Mostrar cuantas quedaron (deberian ser 100 en pending)
 SELECT status, COUNT(*) FROM input GROUP BY status;

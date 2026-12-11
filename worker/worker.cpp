@@ -1,38 +1,45 @@
 // Laboratorio 3 - Sistemas Operativos
 // Jhon Alejandro Garcia Pareja y David Felipe Tovar Zurita
 //
-// Cada contenedor corre este programa con 3 hilos.
-// Cada hilo: toma una tarea -> la procesa -> guarda el resultado -> escribe en el archivo compartido
+// Este programa corre dentro de cada uno de los 5 contenedores.
+// Cada contenedor abre 3 hilos, y cada hilo repite lo mismo hasta que no queden tareas:
+//   1. pide una tarea a la base de datos
+//   2. la procesa (pasa el texto a mayusculas)
+//   3. guarda el resultado en la base de datos
+//   4. suma 1 a un contador que esta en un archivo que comparten todos los contenedores
 
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
 #include <cctype>
 #include <string>
-#include <pthread.h>
-#include <semaphore.h>
+#include <pthread.h>    // hilos y mutex
+#include <semaphore.h>  // semaforos
 #include <unistd.h>
 #include <fcntl.h>
-#include <sys/file.h>
-#include <libpq-fe.h>
+#include <sys/file.h>   // flock
+#include <libpq-fe.h>   // para hablar con Postgres
 using namespace std;
 
-string worker;          // nombre del contenedor: worker1, worker2...
-bool usar_flock = true; // con USAR_LOCK=0 se apaga para ver la condicion de carrera
+string worker;          // el nombre de este contenedor (worker1, worker2...)
+bool usar_flock = true; // si se pone en false, el archivo queda sin lock (para ver el error)
 
-int procesadas = 0;                                  // contador compartido por los hilos
-pthread_mutex_t mutex_contador = PTHREAD_MUTEX_INITIALIZER;
-sem_t semaforo_bd;                                   // maximo 2 hilos en la base de datos a la vez
+int procesadas = 0;     // cuantas tareas lleva este contenedor (lo suman sus 3 hilos)
+pthread_mutex_t mutex_contador = PTHREAD_MUTEX_INITIALIZER;  // lock para ese contador
+sem_t semaforo_bd;      // deja entrar maximo 2 hilos a la base de datos al mismo tiempo
 
 
-// PATRON SINGLETON: solo existe UNA bitacora por contenedor.
-// Asi todos los hilos usan el mismo mutex para imprimir y no se mezclan los mensajes.
+// Bitacora: la que imprime los mensajes en pantalla.
+// Es un Singleton: solo hay una para todo el contenedor y todos los hilos usan esa misma.
+// Si cada hilo tuviera la suya, cada uno tendria su propio lock y los mensajes se mezclarian.
 class Bitacora {
 public:
+    // siempre devuelve la misma bitacora (la crea la primera vez que se pide)
     static Bitacora& instancia() {
-        static Bitacora unica;   // se crea una sola vez
+        static Bitacora unica;
         return unica;
     }
+    // imprime un mensaje; con el lock, solo un hilo imprime a la vez
     void imprimir(string texto) {
         pthread_mutex_lock(&mutex);
         printf("%s\n", texto.c_str());
@@ -40,49 +47,57 @@ public:
         pthread_mutex_unlock(&mutex);
     }
 private:
-    Bitacora() {}   // constructor privado: nadie mas puede crear otra
+    Bitacora() {}   // es privado para que nadie pueda crear otra bitacora
     pthread_mutex_t mutex = PTHREAD_MUTEX_INITIALIZER;
 };
 
 
-// Suma 1 al contador del archivo compartido entre TODOS los contenedores.
-// Un mutex no sirve entre contenedores (son procesos distintos), por eso usamos flock.
+// Suma 1 al contador que esta en /compartido/contador.txt.
+// Ese archivo lo usan los 5 contenedores. Si dos leen el mismo numero al tiempo,
+// los dos escriben el mismo resultado y se pierde una suma.
+// Para evitarlo se usa flock: mientras un contenedor tiene el archivo, los demas esperan.
+// (Aqui no sirve un mutex, porque el mutex solo lo ven los hilos de un mismo contenedor.)
 void escribir_archivo(string hilo, string tarea) {
-    int fd = open("/compartido/contador.txt", O_RDWR | O_CREAT, 0666);
-    if (usar_flock) flock(fd, LOCK_EX);   // tomar el lock
+    int archivo = open("/compartido/contador.txt", O_RDWR | O_CREAT, 0666);
+    if (usar_flock) flock(archivo, LOCK_EX);   // pedir el archivo (si otro lo tiene, espera)
 
-    char buf[16] = {0};
-    pread(fd, buf, 15, 0);                // leer
-    int valor = atoi(buf) + 1;            // sumar
-    usleep(2000);                         // pausa para que se note el error sin lock
-    sprintf(buf, "%d\n", valor);
-    pwrite(fd, buf, strlen(buf), 0);      // escribir
+    char numero[16] = {0};
+    pread(archivo, numero, 15, 0);             // leer el numero que hay
+    int valor = atoi(numero) + 1;              // sumarle 1
+    usleep(2000);                              // pausa corta para que el error se note sin lock
+    sprintf(numero, "%d\n", valor);
+    pwrite(archivo, numero, strlen(numero), 0);  // escribir el numero nuevo
 
-    if (usar_flock) flock(fd, LOCK_UN);   // soltar el lock
-    close(fd);
+    if (usar_flock) flock(archivo, LOCK_UN);   // soltar el archivo
+    close(archivo);
 
-    // log compartido: una linea corta escrita de una sola vez
+    // Tambien se anota una linea en /compartido/resultados.log
     string linea = hilo + " | tarea " + tarea + " | contador=" + to_string(valor) + "\n";
     int log = open("/compartido/resultados.log", O_WRONLY | O_CREAT | O_APPEND, 0666);
     flock(log, LOCK_EX);
-    write(log, linea.c_str(), linea.size());
+    write(log, linea.c_str(), linea.size());   // la linea se escribe completa de una vez
     flock(log, LOCK_UN);
     close(log);
 }
 
 
+// Lo que hace cada hilo
 void *hilo(void *arg) {
-    string yo = worker + "-h" + to_string((long)arg);
-    PGconn *bd = PQconnectdb("");   // cada hilo con su propia conexion
+    string yo = worker + "-h" + to_string((long)arg);   // ej: worker2-h1
+    PGconn *bd = PQconnectdb("");   // cada hilo abre su propia conexion a la base de datos
     Bitacora &bitacora = Bitacora::instancia();
 
     while (true) {
-        // 1. TOMAR UNA TAREA. SKIP LOCKED: si otro ya la tomo, salta a la siguiente.
+        // ---- 1. PEDIR UNA TAREA ----
+        // Se busca la primera tarea en 'pending'.
+        // FOR UPDATE: la tarea queda apartada para este hilo.
+        // SKIP LOCKED: si otro hilo ya aparto esa tarea, se salta y se toma la siguiente.
+        // Asi dos hilos nunca agarran la misma tarea.
         sem_wait(&semaforo_bd);
         PQexec(bd, "BEGIN");
         PGresult *r = PQexec(bd, "SELECT id, description FROM input WHERE status = 'pending' "
                                  "ORDER BY id LIMIT 1 FOR UPDATE SKIP LOCKED");
-        if (PQntuples(r) == 0) {            // ya no hay tareas
+        if (PQntuples(r) == 0) {   // no llego ninguna: ya no quedan tareas
             PQexec(bd, "COMMIT");
             sem_post(&semaforo_bd);
             break;
@@ -90,42 +105,50 @@ void *hilo(void *arg) {
         string id = PQgetvalue(r, 0, 0);
         string texto = PQgetvalue(r, 0, 1);
         PQexec(bd, ("UPDATE input SET status = 'in_process' WHERE id = " + id).c_str());
-        PQexec(bd, "COMMIT");
+        PQexec(bd, "COMMIT");      // aqui se suelta la tarea apartada
         sem_post(&semaforo_bd);
         bitacora.imprimir(yo + " tomo la tarea " + id);
 
-        // 2. PROCESAR: pasar el texto a mayusculas (y esperar un poco para simular trabajo)
+        // ---- 2. PROCESAR ----
+        // Se pasa el texto a mayusculas y se espera un rato al azar (como si fuera trabajo pesado)
         for (char &c : texto) c = toupper(c);
-        usleep(100000 + rand() % 400000);
+        usleep(100000 + rand() % 400000);   // entre 0.1 y 0.5 segundos
 
-        // 3. GUARDAR. No mandamos el id: lo pone la base de datos (SERIAL).
+        // ---- 3. GUARDAR EL RESULTADO ----
+        // No se manda el id del resultado: la base de datos lo pone sola (1, 2, 3...).
+        // Guardar el resultado y marcar la tarea como 'processed' van juntos entre
+        // BEGIN y COMMIT: o se hacen los dos o no se hace ninguno.
         sem_wait(&semaforo_bd);
         PQexec(bd, "BEGIN");
         PQexec(bd, ("INSERT INTO result (input_id, worker_identifier, result) VALUES ("
                     + id + ", '" + yo + "', '" + texto + "')").c_str());
         PQexec(bd, ("UPDATE input SET status = 'processed' WHERE id = " + id).c_str());
-        PQexec(bd, "COMMIT");               // el INSERT y el UPDATE quedan juntos
+        PQexec(bd, "COMMIT");
         sem_post(&semaforo_bd);
         bitacora.imprimir(yo + " guardo la tarea " + id);
 
-        // 4. ARCHIVO COMPARTIDO
+        // ---- 4. ARCHIVO COMPARTIDO ----
         escribir_archivo(yo, id);
 
+        // Sumar 1 a las tareas de este contenedor. Los 3 hilos usan esta variable,
+        // asi que se pone el mutex para que no sumen al mismo tiempo.
         pthread_mutex_lock(&mutex_contador);
-        procesadas++;                       // seccion critica entre los hilos
+        procesadas++;
         pthread_mutex_unlock(&mutex_contador);
     }
-    PQfinish(bd);
+    PQfinish(bd);   // cerrar la conexion
     return NULL;
 }
 
 
 int main() {
+    // El nombre y si se usa lock vienen del docker-compose.yml
     worker = getenv("WORKER_NAME");
     usar_flock = string(getenv("USAR_LOCK")) != "0";
     srand(getpid());
-    sem_init(&semaforo_bd, 0, 2);
+    sem_init(&semaforo_bd, 0, 2);   // el semaforo empieza en 2: dos hilos pueden pasar a la vez
 
+    // crear los 3 hilos y esperar a que terminen
     pthread_t hilos[3];
     for (long i = 0; i < 3; i++) pthread_create(&hilos[i], NULL, hilo, (void *)i);
     for (int i = 0; i < 3; i++) pthread_join(hilos[i], NULL);
